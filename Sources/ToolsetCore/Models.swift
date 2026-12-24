@@ -68,8 +68,9 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var sleepMode: SleepMode = .system
     public var onboardingComplete = false
     public var closedLidEnabled = false
+    public var showMenuBarIcon = true
     public init() {}
-    private enum CodingKeys: String, CodingKey { case monitorEnabled, intervalSeconds, threshold, sleepMode, onboardingComplete, closedLidEnabled }
+    private enum CodingKeys: String, CodingKey { case monitorEnabled, intervalSeconds, threshold, sleepMode, onboardingComplete, closedLidEnabled, showMenuBarIcon }
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         monitorEnabled = try values.decode(Bool.self, forKey: .monitorEnabled)
@@ -78,6 +79,7 @@ public struct Preferences: Codable, Equatable, Sendable {
         sleepMode = try values.decode(SleepMode.self, forKey: .sleepMode)
         onboardingComplete = try values.decode(Bool.self, forKey: .onboardingComplete)
         closedLidEnabled = try values.decodeIfPresent(Bool.self, forKey: .closedLidEnabled) ?? false
+        showMenuBarIcon = try values.decodeIfPresent(Bool.self, forKey: .showMenuBarIcon) ?? true
     }
     public mutating func validate() {
         intervalSeconds = intervalSeconds.isFinite ? min(3600, max(60, intervalSeconds)) : 300
