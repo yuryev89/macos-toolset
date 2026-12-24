@@ -101,6 +101,9 @@ final class AppModel: NSObject, ObservableObject, UNUserNotificationCenterDelega
         do { defaults.set(try JSONEncoder().encode(preferences), forKey: prefsKey) }
         catch { storageError = "Не удалось сохранить настройки: \(error.localizedDescription)" }
     }
+    func setShowMenuBarIcon(_ shown: Bool) {
+        preferences.showMenuBarIcon = shown; savePreferences()
+    }
     func setMonitorEnabled(_ enabled: Bool) {
         preferences.monitorEnabled = enabled; savePreferences(); resetMonitoring(); schedule()
         if enabled { checkNow() }

@@ -4,6 +4,10 @@ Versions follow Semantic Versioning. GitHub releases use stable `vMAJOR.MINOR.PA
 
 ## [Unreleased]
 
+### Features
+
+- Add a setting to hide the menu bar item. Without it, reopening the app shows the dashboard; settings also include a Quit button.
+
 ### Fixes
 
 - Remove the menu bar item's hover tooltip, which appeared cut off behind the notch when the item was hidden there. The same status remains in the menu and in the accessibility help text.

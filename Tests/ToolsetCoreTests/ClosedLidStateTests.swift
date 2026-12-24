@@ -133,11 +133,11 @@ final class ClosedLidStateTests {
     func testOldPreferencesSurvive() throws {
         let old = Data(#"{"monitorEnabled":false,"intervalSeconds":600,"threshold":91,"sleepMode":"off","onboardingComplete":true}"#.utf8)
         var p = try JSONDecoder().decode(Preferences.self, from: old)
-        expectFalse(p.closedLidEnabled); expectFalse(p.monitorEnabled)
+        expectFalse(p.closedLidEnabled); expectFalse(p.monitorEnabled); expectTrue(p.showMenuBarIcon)
         expectEqual(p.intervalSeconds, 600); expectEqual(p.threshold, 91)
         expectEqual(p.sleepMode, .off); expectTrue(p.onboardingComplete)
-        p.closedLidEnabled = true
+        p.closedLidEnabled = true; p.showMenuBarIcon = false
         let decoded = try JSONDecoder().decode(Preferences.self, from: JSONEncoder().encode(p))
-        expectTrue(decoded.closedLidEnabled)
+        expectTrue(decoded.closedLidEnabled); expectFalse(decoded.showMenuBarIcon)
     }
 }

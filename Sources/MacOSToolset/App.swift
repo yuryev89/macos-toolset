@@ -114,6 +114,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationWillTerminate(_ notification: Notification) { model?.stop() }
     private func updateIcon() {
         guard let model else { return }
+        statusItem.isVisible = model.preferences.showMenuBarIcon
         let issue = model.monitorError != nil || model.storageError != nil || model.incidents.contains(where: \.isActive)
         statusItem.button?.image = NSImage(systemSymbolName: issue ? "exclamationmark.shield" : "square.grid.2x2", accessibilityDescription: "macOS Toolset")
         // No toolTip: macOS shows it even while the item is hidden behind the notch, where it gets cut off.

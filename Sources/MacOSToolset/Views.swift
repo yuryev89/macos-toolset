@@ -273,6 +273,16 @@ struct ToolsetDashboardView: View {
                         Divider()
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
+                                Toggle("Показывать значок в строке меню", isOn: Binding(get: { model.preferences.showMenuBarIcon }, set: { model.setShowMenuBarIcon($0) }))
+                                Text("Без значка панель открывается повторным запуском macOS Toolset — например, через Spotlight.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button("Выйти из macOS Toolset") { NSApp.terminate(nil) }
+                        }
+                        Divider()
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
                                 Text("Уведомления").font(.headline)
                                 Text(model.notificationsStatus).foregroundStyle(.secondary)
                             }
