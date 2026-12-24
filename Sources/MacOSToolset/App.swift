@@ -116,7 +116,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let model else { return }
         let issue = model.monitorError != nil || model.storageError != nil || model.incidents.contains(where: \.isActive)
         statusItem.button?.image = NSImage(systemSymbolName: issue ? "exclamationmark.shield" : "square.grid.2x2", accessibilityDescription: "macOS Toolset")
-        statusItem.button?.toolTip = "macOS Toolset · \(model.zombieCount) zombie · \(model.actualSleep.title)"
+        // No toolTip: macOS shows it even while the item is hidden behind the notch, where it gets cut off.
+        // The menu already lists the same status; keep it available to VoiceOver.
+        statusItem.button?.setAccessibilityHelp("\(model.zombieCount) zombie · \(model.actualSleep.title)")
     }
     func menuWillOpen(_ menu: NSMenu) {
         model.refreshPermissions()

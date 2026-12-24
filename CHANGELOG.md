@@ -2,6 +2,12 @@
 
 Versions follow Semantic Versioning. GitHub releases use stable `vMAJOR.MINOR.PATCH` tags.
 
+## [Unreleased]
+
+### Fixes
+
+- Remove the menu bar item's hover tooltip, which appeared cut off behind the notch when the item was hidden there. The same status remains in the menu and in the accessibility help text.
+
 ## [1.1.1] - 2026-10-14
 
 ### Fixes
